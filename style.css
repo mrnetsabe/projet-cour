@@ -1,0 +1,183 @@
+/* ---------- Base ---------- */
+:root {
+  --fond: #f7f7f5;
+  --texte: #1d1d1f;
+  --discret: #6b6b70;
+  --trait: #d8d8d4;
+  --accent: #2a4d8f;
+  --espace: 1.5rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 2rem var(--espace) 4rem; }
+
+/* ---------- En-tête + menu déroulant ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--espace);
+  border-bottom: 1px solid var(--trait);
+  background: #fff;
+  position: relative;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--trait);
+}
+
+.menu { position: relative; }
+
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--texte);
+  border-radius: 4px;
+  user-select: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: " ▾"; }
+.menu[open] summary::after { content: " ▴"; }
+
+.menu nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .5rem);
+  min-width: 190px;
+  background: #fff;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+  z-index: 10;
+}
+.menu ul { list-style: none; margin: 0; padding: .4rem 0; }
+.menu a {
+  display: block;
+  padding: .6rem 1.2rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+.menu a:hover { background: var(--fond); }
+.menu a[aria-current="page"] { font-weight: 700; color: var(--accent); }
+
+/* ---------- Titres de page ---------- */
+.page-title {
+  text-align: center;
+  font-size: 1.6rem;
+  margin: 0 auto 2.5rem;
+  padding: .6rem 1rem;
+  max-width: 700px;
+  border: 1px solid var(--trait);
+  background: #fff;
+}
+h2.page-title { margin-top: 4rem; }
+
+/* ---------- Présentation ---------- */
+.presentation {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+.photo-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--trait);
+}
+
+/* ---------- Projets ---------- */
+.projets { display: grid; gap: 3rem; }
+
+.projet {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: center;
+}
+.projet img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--trait);
+}
+.projet.inverse { grid-template-columns: 2fr 1fr; }
+.projet.inverse img { order: 2; }
+.projet.inverse .description { order: 1; }
+
+.description { padding: 1rem 0; }
+.description h3 { margin-top: 0; }
+
+/* ---------- Formation ---------- */
+.diplomes {
+  max-width: 750px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--trait);
+  padding: 2rem;
+}
+.diplomes ul { list-style: none; margin: 0; padding: 0; }
+.diplomes li { padding: 1rem 0; border-bottom: 1px solid var(--trait); }
+.diplomes li:last-child { border-bottom: 0; }
+.diplomes h3 { margin: 0; }
+.diplomes p { margin: .2rem 0 0; color: var(--discret); }
+
+/* ---------- Contact ---------- */
+.infos-contact { max-width: 700px; margin: 0 auto 3rem; }
+.infos-contact .nom { font-size: 1.3rem; font-weight: 700; margin: 0 0 1rem; }
+.infos-contact ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+
+.carte { max-width: 700px; margin: 0 auto 3rem; }
+.carte iframe {
+  width: 100%;
+  height: 380px;
+  border: 1px solid var(--trait);
+  background: var(--trait);
+}
+
+.reseaux { max-width: 700px; margin: 0 auto; text-align: center; }
+.reseaux ul { list-style: none; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+.reseaux a {
+  display: inline-block;
+  padding: .6rem 1.4rem;
+  border: 1px solid var(--trait);
+  background: #fff;
+  text-decoration: none;
+}
+.reseaux a:hover { border-color: var(--accent); }
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--discret);
+  border-top: 1px solid var(--trait);
+}
+.site-footer p { margin: 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .presentation,
+  .projet,
+  .projet.inverse { grid-template-columns: 1fr; gap: 1.2rem; }
+  .projet.inverse img,
+  .projet.inverse .description { order: initial; }
+}
